@@ -9,14 +9,12 @@
 
 Welcome! This repository documents an ongoing, iterative journey into the scaling behavior of discrete photonic lattices with anti-periodic boundary conditions. The full dataset, simulation code, and experimental logs are permanently archived on Zenodo. 
 
-In the first 14 days, the Pattern Recognition in Discrete Twisted Lattices repo alone has received over 300 unique clones and keeps steady above 300. Thanks on the massive engagement with my repos! ✊🏽
+The goal here is **descriptive**: to carefully record numerical observations, document the evolution of our understanding, and share data that others might find useful. Enjoy finding reproducible patterns in specific discrete systems.
 
-Our goal here is **descriptive**: to carefully record numerical observations, document the evolution of our understanding, and share data that others might find useful. We enjoy finding reproducible patterns in specific discrete systems.
-
-We believe science thrives on open dialogue. If you spot inconsistencies, have alternative interpretations, or wish to discuss the underlying physics, please reach out. We are happy to share our **source code** and simulation scripts upon request to facilitate independent verification and further exploration.
+Science thrives on open dialogue. If you spot inconsistencies, have alternative interpretations, or wish to discuss the underlying physics, please reach out.
 
 > **Note on Methodology and Tools**  
-> This paper was assisted by Large Language Models (LLMs). They were used to assist with creating texts, formatting, literature search, verification of mathematical derivations, and scaffold code generation. All conceptual frameworks, ethical arguments, and editorial decisions are my own. In fact, trying to use an LLM for formatting and code scaffold—even under strict instructions—is exhausting. The helpful AI assistant constantly swaps my non-binary approach to a smooth binary one which sells or looks good for peer-review, which has made me question my life choices more than once and says a lot about today's bias in research. The bias of today's LLM is extremely strong and needs constant human intervention.
+> This paper was assisted by Large Language Models (LLMs). They were used to assist with creating texts, formatting, literature search, verification of mathematical derivations, and scaffold code generation. All conceptual frameworks, ethical arguments, and editorial decisions are my own. In fact, trying to use an LLM for formatting and code scaffold—even under strict instructions—is exhausting. The helpful AI assistant constantly swaps my non-binary approach to a smooth binary one which sells or looks good for peer-review, which has made me question my life choices more than once. The bias of today's LLM is extremely strong and needs constant human intervention.
 
 ---
 
