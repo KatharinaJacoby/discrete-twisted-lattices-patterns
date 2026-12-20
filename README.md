@@ -1,161 +1,157 @@
 # Pattern Recognition in Discrete Twisted Lattices
+
 > [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20522335.svg)](https://doi.org/10.5281/zenodo.20522335)
 
-> **Author:** Katharina Jacoby  
-> **Date:** Updated: May 03, 2026
+> **Author:** Katharina Jacoby
+> **Date:** Updated: December 2026
+
 ---
 
 ## 🤝 A Note on Collaboration & Transparency
 
-Welcome! This repository documents an ongoing, iterative journey into the scaling behavior of discrete photonic lattices with anti-periodic boundary conditions. The full dataset, simulation code, and experimental logs are permanently archived on Zenodo. 
+Welcome. This repository documents an iterative journey into the scaling behaviour of discrete lattices on a torus, with the full dataset, simulation code and logs archived on Zenodo.
 
-The goal here is **descriptive**: to carefully record numerical observations, document the evolution of our understanding, and share data that others might find useful. Enjoy finding reproducible patterns in specific discrete systems.
+The goal here is **descriptive**: to record numerical observations precisely, to document how our understanding evolved, and to share data others may find useful.
 
-Science thrives on open dialogue. If you spot inconsistencies, have alternative interpretations, or wish to discuss the underlying physics, please reach out.
+Science thrives on open dialogue. If you spot inconsistencies, have alternative interpretations, or wish to discuss the underlying model, please reach out.
 
-> **Note on Methodology and Tools**  
-> This paper was assisted by Large Language Models (LLMs). They were used to assist with creating texts, formatting, literature search, verification of mathematical derivations, and scaffold code generation. All conceptual frameworks, ethical arguments, and editorial decisions are my own. In fact, trying to use an LLM for formatting and code scaffold—even under strict instructions—is exhausting. The helpful AI assistant constantly swaps my non-binary approach to a smooth binary one which sells or looks good for peer-review, which has made me question my life choices more than once. The bias of today's LLM is extremely strong and needs constant human intervention.
+> **Note on Methodology and Tools**
+> This work was assisted by Large Language Models (LLMs), used for drafting text, formatting, literature search and code scaffolding. All conceptual framing and editorial decisions are my own. As always-they love to implement smooth convincing sentences which are totally hallucinated-  it requires constant human intervention. I did my best, let me know if something slipped by.
 
 ---
 
 ## 📉 The Evolution of Our Understanding
 
-This project has gone through several phases of refinement as we learned to distinguish between physical signals and numerical noise.
-
 ### Phase 1: The Initial Illusion
-Early simulations, using coarse-resolution linear scans, suggested the emergence of "perfect" mathematical constants for the correction factor $\alpha$:
-*   **Klein Bottle:** $\alpha \approx 0.1909859317$
-*   **Twisted Torus:** $\alpha \approx 0.1279637733$
+Early coarse-resolution linear scans suggested "perfect" constants for the correction factor α:
+*   **Klein Bottle:** α ≈ 0.1909859317
+*   **Twisted Torus:** α ≈ 0.1279637733
 
 ### Phase 2: The Re-evaluation (Grid Artifacts)
-Curious about the precision, we re-ran simulations using a **high-resolution binary search** (tolerance $10^{-8}$).
-*   **Observation:** The "perfect" constants vanished. The values shifted slightly, revealing small but consistent drifts.
-*   **Conclusion:** The initial values were likely **numerical artifacts** caused by the search grid aligning with specific data points.
+High-resolution binary search (tolerance 10⁻⁸) showed these values shift slightly, revealing small but consistent drifts.
+*   **Conclusion:** the initial values were numerical artifacts — the coarse search grid aligning with specific data points.
 
-### Phase 3: Metric Harmonization (New Insights)
-To ensure a fair comparison, we re-ran the Twisted Torus simulations using the **same Euclidean metric** as the Klein Bottle (previously, the Torus used Manhattan distance).
-*   **Surprising Result:** The previously hypothesized $\sqrt{2}$ ratio between topologies **disappeared** when the metric was harmonized. Both topologies converged to the *same* scaling product under Euclidean distance.
-*   **Takeaway:** The ratio was likely an artifact of comparing different distance metrics, not a fundamental topological property.
+### Phase 3: Metric Harmonization
+Re-running the Twisted Torus with the **Euclidean** metric (previously Manhattan) made the hypothesised √2 ratio between topologies **disappear**: both converged to the same scaling product.
+*   **Takeaway:** the ratio was an artifact of comparing different distance metrics.
 
-### Phase 4: Sensitivity Analysis — The "Smooth Twist" Test
-To address the open question of whether the $\lfloor L/2 \rfloor$ dependence is a fundamental property of discrete lattices or an artifact of the boundary condition implementation, we replaced the **hard discontinuous twist** (`if dx > L/2: -1`) with smooth alternatives.
-
-**Test 1: Smooth Cosine Twist (Euclidean Metric)**
-*   **Modification:** Replaced the hard sign flip with `Twist = cos(2π · dx/side)`.
-*   **Observation:** The system became **oscillatory** ($\rho < 0$) at $K=0$ for all lattice sizes ($L=2$ to $32$). No critical curvature $K_c$ could be defined. The product $K_c \times \lfloor L/2 \rfloor$ appeared to collapse to zero.
-*   **Data:** `scaling_results_torus_smooth_euclidean.csv`
-
-**Test 2: Sensitivity Analysis (Linear Ramp & Weak Cosine)**
-To confirm this wasn't an artifact of the specific cosine function, we tested two weaker smooth variants:
-*   **Linear Ramp:** Smooth linear transition from +1 to −1.
-*   **Weak Cosine:** Cosine scaled by 0.5 (range: −0.5 to +0.5).
+### Phase 4: Sensitivity Analysis — the "Smooth Twist" Tests
+Three alternatives to the hard twist were tried: a smooth cosine, a linear ramp, and a weak cosine (0.5×).
 
 | Twist Type | N=4 (L=2) | N=16 (L=4) | N=64 (L=8) | System State at K=0 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hard (Baseline)** | ρ > 0 | ρ > 0 | ρ > 0 | **Stable** |
-| **Linear Ramp** | −0.789 | −0.685 | −0.516 | **Oscillatory** |
-| **Weak Cosine (0.5×)** | −0.395 | −0.343 | −0.258 | **Oscillatory** |
+| **Hard (baseline)** | ρ > 0 | ρ > 0 | ρ > 0 | positive |
+| **Linear Ramp** | −0.789 | −0.685 | −0.516 | negative |
+| **Weak Cosine (0.5×)** | −0.395 | −0.343 | −0.258 | negative |
 
-*   **Observation:** Even the weakest smooth twist appeared to destabilize the system at $K=0$. No stable phase was observed. No $K_c$ could be measured.
+*   **Observation:** at K = 0 the minimum shell mean ρ is already negative for every smooth variant, so no K_c can be bracketed.
+*   **What this does and does not show:** the negative value is an arithmetic property of the twist table. All three smooth variants mix positive and negative twist values **within a single distance shell**, so the shell average can be negative before any K-dependence enters. It is not evidence of oscillation, instability, or a missing phase.
+*   With the hard twist, Twist = +1 for dx_direct ≤ L/2, and the many small-dx pairs dominate the shell average, so the mean stays positive until the cosine changes sign.
 
-**Conclusion:** The $\lfloor L/2 \rfloor$ scaling pattern appears **conditional** on the use of a hard, discontinuous anti-periodic boundary condition. The pattern does not persist under smooth boundary implementations. The pattern seems to exist only because the Hard system exhibits a stable phase, whereas the Smooth system does not.
-
-### Phase 5: Extended Scale Observations ($L=128$)
-*Date: April 29, 2026*
-
-We have extended the high-resolution simulations for the **Twisted Torus** (Euclidean metric) up to **$L=128$** ($N=16,384$) and compared the results with the previously extended **Klein Bottle** data.
-
-**Descriptive Observations:**
-*   **Consistency Across Topologies:** Within the **CME implementation** used here, the scaling product $P = K_c \times \lfloor L/2 \rfloor$ remained stable at approximately **$1.11072$** for both the Twisted Torus and the Klein Bottle up to the maximum tested scale ($L=128$).
-*   **Persistence of Pattern:** The $\lfloor L/2 \rfloor$ dependence on critical curvature $K_c$ continued to hold with high numerical precision ($10^{-8}$) across the extended range. No deviation from this trend was observed in the current dataset.
-
-**Current Status:**
-The data suggests that, **under the specific conditions of this CME implementation** (hard boundary, Euclidean metric), the scaling behavior is consistent across both topologies up to $L=128$. However, the **Smooth Twist Test** indicates that this stability may be conditional. The central question has now shifted from "Is this a law?" to "**Why does the pattern appear for hard boundaries but not for smooth ones?**"
+### Phase 5: Extended Scale (L = 128)
+High-resolution runs for the Twisted Torus (Euclidean) up to L = 128 (N = 16,384), compared with the extended Klein Bottle data.
+*   **Consistency:** the scaling product P = K_c × ⌊L/2⌋ remains 1.11072 for both topologies to the maximum tested scale.
+*   **Persistence:** the ⌊L/2⌋ dependence holds to 10⁻⁸ across the extended range; no deviation observed.
 
 ---
 
 ## 🔍 Current Observations (High-Resolution Data, Hard Twist)
 
-Based on the latest high-resolution runs (up to $N=16384$, $L=128$) with **Hard Twist** conditions:
+### 1. The ⌊L/2⌋ Scaling Law — Exact and Explained
 
-### 1. The $\lfloor L/2 \rfloor$ Dependence (Conditional)
-The critical curvature $K_c$ appears to scale with **$\lfloor L/2 \rfloor$** (the integer floor of half the lattice side), rather than the full side length $L$.
-*   **Evidence:** Adjacent lattice sizes (e.g., $L=2$ and $L=3$) yield **identical** $K_c$ values within numerical precision ($10^{-8}$).
-*   **Caveat:** This pattern appears **strictly dependent** on the use of a hard, discontinuous anti-periodic boundary condition. It does not persist under smooth boundary implementations (see Phase 4).
-*   **Interpretation:** The pattern may arise from the interaction between the discrete grid geometry and the sharp discontinuity of the twist, possibly related to how the grid resolves the "flip" at the Nyquist limit.
+The critical value is
 
-### 2. Metric-Dependent Scaling Constants
-While the *scaling law* ($K_c \propto 1/\lfloor L/2 \rfloor$) holds for the hard twist, the specific constant of proportionality appears to depend on the distance metric:
-*   **Euclidean Metric:** Both Klein Bottle and Twisted Torus converge to a similar constant ($P \approx 1.11072$).
-*   **Manhattan Metric:** The Twisted Torus converges to $P = \pi/4$.
-*   **Open Question:** Is the Euclidean constant a universal feature of discrete twisted lattices with *hard* boundaries, or specific to this numerical scheme?
+> **K_c = π / (2 · D_max)**
+
+where D_max is the largest torus distance on the grid:
+
+| metric | D_max | K_c | K_c × ⌊L/2⌋ |
+|---|---|---|---|
+| Euclidean | √2 · ⌊L/2⌋ | π / (2√2 · ⌊L/2⌋) | 1.1107207 |
+| Manhattan | 2 · ⌊L/2⌋ | π / (4 · ⌊L/2⌋) | 0.7853982 (π/4) |
+
+**Derivation.** Within one distance shell D is constant, so exp(−D/ξ) is a common factor and the shell mean is proportional to cos(K·D) times the shell mean of Twist. The hard twist has positive shell means, and the shell whose cosine is about to change sign first is the one at the largest D. The kernel first turns negative exactly when K·D_max = π/2.
+
+**Verification** — every row of `v2_highres/scaling_results_torus_highres.csv` and `..._manhattan.csv`:
+
+| L | ⌊L/2⌋ | K_c Eucl. measured | formula | K_c Manh. measured | formula |
+|---|---|---|---|---|---|
+| 2 | 1 | 1.110721 | 1.110721 | 0.785398 | 0.785398 |
+| 3 | 1 | 1.110721 | 1.110721 | 0.785398 | 0.785398 |
+| 4 | 2 | 0.555360 | 0.555360 | 0.392699 | 0.392699 |
+| 5 | 2 | 0.555360 | 0.555360 | 0.392699 | 0.392699 |
+| 6 | 3 | 0.370240 | 0.370240 | 0.261799 | 0.261799 |
+| 8 | 4 | 0.277680 | 0.277680 | 0.196350 | 0.196350 |
+| 10 | 5 | 0.222144 | 0.222144 | 0.157080 | 0.157080 |
+| 16 | 8 | 0.138840 | 0.138840 | 0.098175 | 0.098175 |
+| 32 | 16 | 0.069420 | 0.069420 | 0.049087 | 0.049087 |
+
+**The floor comes from geometry.** The farthest point from a site on a torus of side L lies ⌊L/2⌋ steps away, so L = 3 has the same D_max as L = 2, and L = 5 the same as L = 4 — which is why the paired values are identical.
+
+### 2. Metric-Dependent Constants
+
+Both constants are the same formula with a different D_max: √2⌊L/2⌋ (Euclidean) versus 2⌊L/2⌋ (Manhattan). Their ratio is √2 = 1.4142, matching 0.1767767 / 0.125 in the CSV's `Alpha` column (Alpha = K_c/(4π/L) equals 1/(4√2) for even L under Euclidean, 1/8 under Manhattan).
+
+### 3. What the Model Is
+
+For every pair of sites on an L × L grid:
+
+*   `dx_direct = |x_i − x_j|`, wrapped `dx = min(dx_direct, L − dx_direct)`
+*   `D_ij = sqrt(dx² + dy²)` (Euclidean) or `dx + dy` (Manhattan)
+*   `C_ij = cos(K·D_ij) · exp(−D_ij / 10) · Twist_ij` (+ 0.1 on the diagonal)
+*   `C_norm` normalised by `sqrt(diag C_i · diag C_j)`
+*   `min_rho(K)` = minimum over distance shells r > 0 of the mean of `C_norm` at that shell
+*   `K_c` = first K in [0, 2] with `min_rho(K) < 0`
+
+There is no Hamiltonian, wavefunction, boundary condition or dynamics in the model: it is a distance kernel evaluated on a torus.
+
+### 4. Known Issues in the Current Implementation
+
+1.  **Twist uses the unwrapped distance.** `Twist` depends on `dx_direct` while `D` uses the wrapped `dx`, so pairs at `dx_direct = r` and `dx_direct = L − r` share a shell but receive different twist values — the twist is not a function on the torus. Computing it from the wrapped distance removes the mismatch.
+2.  **The linear ramp overshoots.** `val = −1 + 4·(dx_direct − L/2)/(L/2)` reaches +3 (up to 2 on a discrete grid) instead of returning to +1; the factor should be 2.
+3.  **Terminology.** "Phase transition", "oscillation", "stability" and "topological constraint" suggest physics the model does not contain. `K_c` is the zero of a cosine kernel at the largest grid distance.
 
 ---
 
 ## 📂 Data Availability
 
-All raw simulation data is available in the `/data` directory for independent inspection.
+All raw simulation data is available in the `/data` directory.
 
-**Directory Structure:**
-*   `v1_coarse/`: Original data (contains grid artifacts; useful for historical context).
-*   `v2_highres/`: Current best estimates using binary search ($10^{-8}$ tolerance).
-    *   `scaling_results_klein_bottle_highres.csv`: Klein Bottle (Euclidean).
-    *   `scaling_results_klein_bottle_extended_highres.csv`: Klein Bottle (Euclidean), extended to $L=128$.
-    *   `scaling_results_torus_euclidean_highres.csv`: Twisted Torus (Euclidean) – *Recommended for direct comparison.*
-    *   `scaling_results_torus_extended_highres.csv`: Twisted Torus (Euclidean), extended to $L=128$.
-    *   `scaling_results_torus_manhattan_highres.csv`: Twisted Torus (Manhattan) – *For metric sensitivity analysis.*
-*   `v3_sensitivity/`: Smooth Twist sensitivity analysis (April 18, 2026).
-    *   `scaling_results_torus_smooth_euclidean.csv`: Smooth Cosine Twist results (all $K_c \approx 0$; system oscillatory at $K=0$).
-    *   `sensitivity_test_terminal_output.txt`: Terminal output from the Linear Ramp and Weak Cosine tests.
+*   `v1_coarse/` — original data (contains grid artifacts; historical context).
+*   `v2_highres/` — binary-search estimates (10⁻⁸):
+    *   `scaling_results_klein_bottle_highres.csv`
+    *   `scaling_results_klein_bottle_extended_highres.csv` (to L = 128)
+    *   `scaling_results_torus_euclidean_highres.csv` — recommended for direct comparison
+    *   `scaling_results_torus_extended_highres.csv` (to L = 128)
+    *   `scaling_results_torus_manhattan_highres.csv` — metric sensitivity
+*   `v3_sensitivity/` — smooth-twist tests (April 18, 2026):
+    *   `scaling_results_torus_smooth_euclidean.csv`
+    *   `sensitivity_test_terminal_output.txt`
+    *   `smooth_twist_test.py`, `smooth_twist_sensitivity_test.py`
 
-**Scripts:**
-*   **Sensitivity & Falsification Scripts (Update from April 18, 2026) are in the v3_sensitivity folder:**
-    *   `smooth_twist_test.py`: Main test replacing the hard twist with a smooth cosine phase factor (Euclidean metric). Generates `scaling_results_torus_smooth_euclidean.csv`.
-    *   `smooth_twist_sensitivity_test.py`: Comprehensive sensitivity analysis testing Linear Ramp and Weak Cosine twist variants to confirm system oscillation at K=0.
-
-To ensure full reproducibility, the following Python scripts are available. Please email `k.jacoby at posteo de` to request access.
-
-*   **Core Simulation Scripts:**
-    *   `scaling_results_torus.py`: Original Twisted Torus simulation (Manhattan metric, coarse scan). *Historical reference only.*
-    *   `scaling_results_klein_bottle.py`: Original Klein Bottle simulation (Euclidean metric, coarse scan). *Historical reference only.*
-    *   `scaling_results_torus_high_resolution.py`: High-resolution Twisted Torus simulation (supports both Manhattan and Euclidean metrics, binary search).
-    *   `scaling_results_klein_bottle_highres.py`: High-resolution Klein Bottle simulation (Euclidean metric, binary search, extended to N=1024).
-
-
-**Reproducibility:**
-Data is provided in standard CSV format. You can load these files in any data analysis environment (Python/pandas, R, Julia, etc.) to verify the statistics and create your own visualizations.
+Core simulation scripts (`scaling_results_torus.py`, `scaling_results_klein_bottle.py`, `scaling_results_torus_high_resolution.py`, `scaling_results_klein_bottle_highres.py`) are available on request: k.jacoby at posteo.de.
 
 ---
 
 ## 📄 Read the Full Story
 
-*   **[Pattern Recognition in Discrete Twisted Lattices.md](./Pattern%20Recognition%20in%20Discrete%20Twisted%20Lattices.md)**: Formal manuscript with methodology, data, and conclusions. (Updated April 18, 2026)
-*   **[Non-Tech Companion Guide: Understanding the Grid, the Glitch, and the Geometry.md](./Non-Tech%20Companion%20Guide%20Understanding%20the%20Grid%20the%20Glitch%20and%20the%20Geometry.md)**: Accessible version explaining the paper for non-math readers.
-*   **[HISTORY.md](./history.md)**: Timeline of the research journey, including discovery of grid artifacts and the smooth twist observations.
+*   **[Pattern Recognition in Discrete Twisted Lattices.md](./Pattern%20Recognition%20in%20Discrete%20Twisted%20Lattices.md)** — formal manuscript
+*   **[Non-Tech Companion Guide](./Non-Tech%20Companion%20Guide%20Understanding%20the%20Grid%20the%20Glitch%20and%20the%20Geometry.md)** — accessible version
+*   **[HISTORY.md](./history.md)** — timeline of the research journey
 
 ---
 
 ## 🌱 Let's Talk!
 
-We view this work as a starting point for discussion. We are particularly interested in:
+**Resolved question.** The ⌊L/2⌋ scaling is not conditional on the hard boundary: it is K_c = π/(2·D_max) with D_max = √2⌊L/2⌋ (Euclidean) or 2⌊L/2⌋ (Manhattan), and follows from the cosine zero at the largest grid distance. The smooth-twist tests do not contradict this — those twist tables are sign-mixed within a shell, so their shell mean is negative at K = 0 by construction.
 
-### QUESTION: The Mechanism of Conditional Stability
-Given the new findings, the most pressing mathematical question is no longer just deriving the $\lfloor L/2 \rfloor$ dependence. It is:
-> **"Can you analytically derive why the $\lfloor L/2 \rfloor$ scaling pattern and the stable phase ($K_c > 0$) appear strictly for discontinuous (hard) boundary conditions, and why they seem to vanish under smooth perturbations?"**
+**Open questions that remain:**
+*   Does the same closed form hold for the Klein Bottle geometry, where D_max is defined differently? The measured P ≈ 1.11072 to L = 128 suggests so, but the derivation has not been checked there.
+*   How should a smooth twist be defined so the comparison is meaningful (bounded, single-signed per shell, consistent with the wrapped distance)?
+*   Is there a physically motivated kernel in which a hard twist is a genuine boundary condition rather than a weight table — and does the same scaling survive there?
 
-*   **The Observation:** The hard boundary appears to create a stable phase and a specific scaling pattern. The smooth boundary appears to result in oscillation without a stable phase.
-*   **The Challenge:** This suggests a phase transition driven by the continuity structure of the boundary condition, rather than by the lattice geometry alone.
-*   **The Request:** We are looking for an analytical framework (e.g., spectral theory, discrete differential geometry, or representation theory) that might explain this **conditional existence**. Is there a singularity in the spectrum at the hard boundary that is smoothed out by continuity?
 
-### Other Areas of Interest:
-*   **Physical Interpretation:** What does the immediate oscillation under smooth twists imply for the physical modeling of anti-periodic systems? Is the hard twist a necessary idealization, or does it mask a deeper problem with the CME framework?
-*   **Source Code Review:** Happy to share all simulation scripts with anyone interested in verifying the results or extending the study.
-
-Please feel free to open an issue here in the repo, go to the discussion section here in the repo or email me at **k.jacoby at posteo.de** to discuss, collaborate, or simply share your thoughts. I'll be updating this README periodically to keep everyone posted on new findings.
 
 ## 📧 Contact & Collaboration
+Please open an issue, use the discussion section, or email k.jacoby at posteo.de.
 
-Interested researchers are welcome to contact me for:
-*   Access to further source codes (the sensitivity test scripts are in the v3_sensitivity folder).
-*   Discussion of analytical derivations.
-*   If you want to cite this paper, please go to https://philpeople.org/profiles/katharina-jacoby/publications
