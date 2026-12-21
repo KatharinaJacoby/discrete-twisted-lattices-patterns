@@ -4,7 +4,7 @@ Welcome to the evolving story of this project. This document tracks our journey 
 
 ---
 
-## 📅 Timeline of Discoveries
+## 📅 Timeline of the process
 
 ### March 2026: The Initial Illusion
 - **What we did:** Ran initial simulations using coarse linear scans.
@@ -40,11 +40,20 @@ Welcome to the evolving story of this project. This document tracks our journey 
 - **The Current Status:** Within the **specific CME implementation** used here, the scaling behavior is consistent across both topologies up to $L=128$. However, whether this constant is a universal feature of discrete twisted lattices or specific to this numerical scheme remains an open question.
 - **The Next Step:** Analytical derivation is required to determine the underlying mechanism. Further empirical expansion (e.g., $L=256$) is currently limited by computational cost.
 
+### December, 2026: looking at the project again
+Issues in the current implementation
+
+-Twist uses the unwrapped distance. Twist is a function of dx_direct while D uses the wrapped dx. Pairs at dx_direct = r and at dx_direct = L − r fall in the same distance shell but receive different twist values, so the twist is not a well-defined function on the torus. Computing the twist from the wrapped distance removes the mismatch.
+
+-The linear ramp overshoots. val = −1 + 4·(dx_direct − L/2)/(L/2) reaches +3 at dx_direct = L (up to 2 on a discrete grid) rather than returning to +1. The factor should be 2 for a ramp from +1 to −1 and back to +1.
+
+On an L × L torus the similarity kernel cos(K·D) first becomes negative at K_c = π / (2·D_max), where D_max is the largest torus distance on the grid: √2·⌊L/2⌋ under the Euclidean metric and 2·⌊L/2⌋ under the Manhattan metric. This reproduces the measured K_c for every grid size tested (L = 2 … 32) to eight significant figures, and explains the ⌊L/2⌋ pattern: the floor arises because the farthest point on a torus of side L lies ⌊L/2⌋ steps away, so odd and even sizes pair up. The scaling is a property of the distance kernel on a discrete torus, not of a boundary condition or a phase transition.
+
 ---
 
 ## 📂 Current Status
-The project is in a phase of **ongoing research**.
-**Full data (including extended runs to $L=128$) and the detailed falsification analysis are available in the repository.**
+The project is in a process.
+**Full data are available in the repository.**
 
 ---
 
